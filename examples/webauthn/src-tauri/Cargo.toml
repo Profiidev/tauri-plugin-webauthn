@@ -21,7 +21,7 @@ tauri-build = { version = "2", features = [] }
 tauri = { version = "2.11.1", features = ["devtools"] }
 tauri-plugin-opener = "2"
 serde = { version = "1", features = ["derive"] }
-serde_json = "1"
+serde_json = "1.0.157"
 tauri-plugin-webauthn = { path = "../../../" }
 tauri-plugin-log = "2"
 webauthn-rs-proto = "0.6.0"
