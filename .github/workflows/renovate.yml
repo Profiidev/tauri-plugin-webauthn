@@ -12,6 +12,12 @@ on:
     types:
       - edited
 
+# one Renovate run at a time: a running job is never cancelled, newer triggers wait
+# (GitHub keeps only the latest pending run, which is enough for Renovate)
+concurrency:
+  group: renovate
+  cancel-in-progress: false
+
 env:
   cache_dir: /tmp/renovate/cache/renovate/repository
   cache_key: renovate-cache
