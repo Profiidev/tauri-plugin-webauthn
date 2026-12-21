@@ -50,6 +50,9 @@ jobs:
       - name: Run release-plz
         uses: MarcoIeni/release-plz-action@f67a7e724bdad4a0f6875f186060a0ca2770d76c # v0.5
         id: release
+        with:
+          # empty runs both release-pr and release
+          command: ${{ vars.DISABLE_RELEASE_PR == 'true' && 'release' || '' }}
         env:
           GITHUB_TOKEN: ${{ steps.app-token.outputs.token }}
 
