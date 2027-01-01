@@ -16,20 +16,20 @@ jobs:
       actions: read
       checks: write
     steps:
-      - uses: profiidev/gluon@d715c4a8bd804db764307ad041e73c1c60ec7382 # v0
+      - uses: profiidev/gluon@8b1f9f7999880d9ce827944899f971d2a9d781ba # v0
         id: app-token
         with:
           url: https://gluon.profidev.io
           profile: publish
 
-      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
         with:
           name: lint-results
           run-id: ${{ github.event.workflow_run.id }}
           github-token: ${{ github.token }}
 
       - name: Publish lint results
-        uses: profiidev/rust-lint-action@7185d73733d1ab71a15c74934a2349622ad60740 # v4
+        uses: profiidev/rust-lint-action@16801b02ca2bc0441e458d7f713d8a0e8d417927 # v4
         with:
           publish_results: lint-results.json
           github_token: ${{ steps.app-token.outputs.token }}
