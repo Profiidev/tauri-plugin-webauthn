@@ -11,14 +11,14 @@ jobs:
       checks: write
       contents: write
     steps:
-      - uses: profiidev/gluon@d715c4a8bd804db764307ad041e73c1c60ec7382 # v0
+      - uses: profiidev/gluon@8b1f9f7999880d9ce827944899f971d2a9d781ba # v0
         id: app-token
         if: github.event.pull_request.head.repo.full_name == github.repository
         with:
           url: https://gluon.profidev.io
           profile: lint
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-      - uses: dtolnay/rust-toolchain@df2a88e9fe4098bad09cb42c3dec7187f15861fc # master
+      - uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # master
         with:
           toolchain: stable
           components: clippy,rustfmt
@@ -33,7 +33,7 @@ jobs:
 
       - name: Cache cargo and rust files
         id: rust_cache
-        uses: Swatinem/rust-cache@6323deb102c322ba6fcbdcafc7e3dddab59af2b6 # v2
+        uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
         with:
           cache-on-failure: true
           shared-key: "linter_cache"
@@ -42,7 +42,7 @@ jobs:
           useLockFile: false
 
       - name: Run linters
-        uses: profiidev/rust-lint-action@7185d73733d1ab71a15c74934a2349622ad60740 # v4
+        uses: profiidev/rust-lint-action@16801b02ca2bc0441e458d7f713d8a0e8d417927 # v4
         with:
           rustfmt: true
           clippy: true
@@ -58,7 +58,7 @@ jobs:
 
       - name: Upload lint results
         if: always() && github.event.pull_request.head.repo.full_name != github.repository
-        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: lint-results
           path: lint-results.json
